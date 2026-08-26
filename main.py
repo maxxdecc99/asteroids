@@ -12,6 +12,9 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
 
+    clock = pygame.time.Clock()
+    dt = 0.0
+
     running = True
     while running:
         log_state()
@@ -19,6 +22,7 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill(color="black")
+        dt = clock.tick(60) / 1000.0
         pygame.display.flip()
 
 
