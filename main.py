@@ -31,25 +31,40 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
 
-    clock = pygame.time.Clock()
+    clock = pygame.time.Clock() # create a clock to track time
+
     dt = 0.0
 
     running = True
+
     while running:
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-        updatable.update(dt)
-        for asteroid in asteroids:
+
+        updatable.update(dt) # update all sprites
+
+        for asteroid in asteroids: # check for collisions with player
             if asteroid.collides_with(player):
                 log_event("player_hit")
                 print("Game Over")
                 sys.exit()
+
+        for asteroid in asteroids: # split asteroids that collide with shots
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.split()
+                    shot.kill()
+
         screen.fill(color="black")
-        for sprite in drawable:
+
+        for sprite in drawable: # draw all sprites
             sprite.draw(screen)
-        dt = clock.tick(60) / 1000.0
+
+        dt = clock.tick(60) / 1000.0 # tick the clock to get the time since the last frame
+
         pygame.display.flip()
 
 
